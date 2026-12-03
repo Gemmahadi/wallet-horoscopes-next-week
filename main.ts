@@ -1,16 +1,24 @@
+// Wallet horoscope for next week, in one line.
+// The market is in retrograde, the bags are dipping, the gas fees are
+// climbing — and the trader is still going to buy the top anyway.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
-// Wallet horoscope for next week: retrograde in the portfolio, bags dipping,
-// gas fees rising — and the wallet's owner buying the top anyway.
-// Funny first, painfully true second, in a tired degen's voice.
-const ENTRY =
+const HOROSCOPE =
   "Retrograde in your portfolio: your bags will dip, gas fees will rise, and you will buy the top anyway.";
 
-const ROOT = dirname(fileURLToPath(import.meta.url));
-void ROOT; // entry text is embedded; no file reads, so no CWD dependence.
+const OUTPUT_FILE = "entry.txt";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
+// Write one entry to the output directory, exactly as-is:
+// no trailing newline, no extra bytes.
+function writeEntry(text: string): void {
+  const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(outputDir, { recursive: true });
+  writeFileSync(join(outputDir, OUTPUT_FILE), text, "utf8");
+}
+
+function main(): void {
+  writeEntry(HOROSCOPE);
+}
+
+main();
